@@ -1,5 +1,6 @@
 # 0 Authors
 Kovalenko Elena – software engineer: https://github.com/CrocoZaka
+
 Pisarev Artem – hardware engineer: https://github.com/Artem351
 # 1 Goals and Limitations
 ### 1.1 Key Functional Requirements
