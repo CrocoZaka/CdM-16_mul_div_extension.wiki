@@ -14,10 +14,10 @@ Software: Python 3.10+ for assembler, Logisim for simulation.
 Compatibility: Backward-compatible with existing CdM-16 instructions and
 programs.
 Updates: GitHub (https://github.com/CrocoZaka/CdM-16_mul_div_extension)
-Reliability
+Reliability:
 Overflow conditions must be correctly flagged.
 
-Extensibility
+Extensibility:
 - ALU design should allow future arithmetic enhancements (e.g., floating-point).
 - Opcode map should reserve space for additional arithmetic instructions.
 - Software toolchain should be adaptable for further ISA extensions
@@ -186,7 +186,7 @@ operations:
 Additionally, a new microcode control signal— x_mdu_asrtD (assert destination)—
 was introduced to accelerate result handling within the MDU, yielding measurable
 improvements in computational throughput.
-# 5 Platform
+# 4 Platform
 Processor architecture: CdM-16 (educational, 16-bit)
 Assembler language: Python 3
 Processor simulation: Logisim
