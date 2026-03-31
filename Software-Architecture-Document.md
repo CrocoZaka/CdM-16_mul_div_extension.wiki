@@ -208,8 +208,8 @@ Operating systems: Windows, Linux
 External tools:
 Logisim memory loader (logisim-banked-memory)
 
-# 5.Architectural Decision Record: Multiplicative Instruction Operand Mapping  
-  
+# 5.Architectural Decision Record 
+
 ## 5.1 Decision  
 The CdM-16 Instruction Set Architecture shall implement widening multiplication and division instructions using the input operand registers as the destination registers for the results.
   
