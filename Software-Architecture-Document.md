@@ -207,3 +207,49 @@ Processor simulation: Logisim
 Operating systems: Windows, Linux
 External tools:
 Logisim memory loader (logisim-banked-memory)
+
+# 5.Architectural Decision Record: Multiplicative Instruction Operand Mapping  
+  
+## 5.1 Decision  
+The CdM-16 Instruction Set Architecture shall implement widening multiplication and division instructions using the input operand registers as the destination registers for the results.
+  
+**Constraint:** 
+1) `rl` and `rh` have to be distinct registers. Only low-order bits store in `rl`  if `rl == rh`;
+2) `rq` and `remr` have to be distinct registers. Only quotient stores in `rq`  if `rq == remr`.
+  
+## 5.2 Justification  
+  
+This design choice was selected to optimize for code density, Instruction Level Parallelism (ILP), and hardware implementation simplicity, prioritizing modern compiler capabilities over legacy compatibility patterns.  
+
+### 5.2.1 Instruction Encoding Efficiency  
+By utilizing the input registers as implicit destinations, the instruction encoding requires only 2 register specifiers instead of three.  
+*   Benefit: Reduces the bit-width of the instruction opcode.  
+*   Impact: Improves instruction cache (I-Cache) utilization and memory bandwidth efficiency.
+*   Trade-off: Requires to insert a `MOV` instruction if the original operand values must be preserved post-operation. Statistical analysis of typical workloads indicates that operands are "dead" (unused) after multiplication/division in the vast majority of cases, making this trade-off favorable.  
+  
+### 5.2.2 False Dependencies
+Unlike architectures with fixed accumulator registers (e.g., `AX`/`DX` in x86 real mode), this scheme allows the compiler to select any general purpose register(GPR) pair.  
+
+Benefit: Eliminates artificial serialization. Independent multiplicative operations can proceed in parallel without contending for a single global accumulator register.  
+  
+### 5.2.3 Homogeneity and Register Renaming
+Unlike architectures using special purpose registers for results (e.g., `HI`/`LO` in MIPS), this scheme treats multiplication results as standard GPRs.  
+*   Benefit: Simplifies the hardware register renaming mechanism. There is no need for special move instructions (e.g., `MFHI`/`MFLO`) to transfer results from a special unit to the general register file.  
+*   Impact: Reduces pipeline complexity and latency. The result values are immediately available for subsequent instructions without architectural barriers, facilitating better scheduling by both hardware and software.  
+  
+## 5.3 Alternatives Considered  
+  
+| Alternative            | Description                                                                   | Reason for Rejection                                                                                                                                                             |
+| :--------------------- | :---------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fixed Accumulators     | Results always written to specific registers (e.g., `ACC`, `EXT`).            | Creates severe bottlenecks for ILP; prevents parallel execution of independent arithmetic operations.                                                                            |
+| Special Register Pairs | Results written to dedicated `HI`/`LO` registers (e.g., MIPS).                | Requires extra instructions to move results to GPRs; complicates register renaming and exception handling; creates hidden state dependencies.                                    |
+| Explicit 3-Operand     | `MUL Rd_low, Rd_high, Ra, Rb` (4 specifiers) or `MUL Rd, Ra, Rb` (narrowing). | Increases instruction size significantly. Narrowing multiplication loses data; widening requires two destination specifiers, bloating the encoding if not overlaid with sources. |
+  
+## 5.5 Impact Analysis  
+  
+*   Hardware: Simplifies the write-back stage and register file ports. No special bypass paths needed for special registers.  
+*   Software: Compiler register allocation logic requires specific handling for multiplicative instructions to avoid aliasing. Code size is minimized for standard workflows.  
+*   Performance: Expected improvement in throughput due to reduced false dependencies and better I-Cache density.  
+  
+## 5.6 Conclusion  
+The chosen operand mapping represents the optimal balance for a modern RISC-like architecture. It prioritizes execution parallelism and encoding density while maintaining hardware simplicity. The constraint on register aliasing is a documented architectural contract that ensures efficient hardware implementation without sacrificing general-purpose flexibility.
