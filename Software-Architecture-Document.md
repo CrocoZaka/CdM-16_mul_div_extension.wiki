@@ -246,7 +246,6 @@ Unlike architectures using special purpose registers for results (e.g., `HI`/`LO
 | :--------------------- | :---------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Fixed Accumulators     | Results always written to specific registers (e.g., `ACC`, `EXT`).            | Creates severe bottlenecks for ILP; prevents parallel execution of independent arithmetic operations.                                                                            |
 | Special Register Pairs | Results written to dedicated `HI`/`LO` registers (e.g., MIPS).                | Requires extra instructions to move results to GPRs; complicates register renaming and exception handling; creates hidden state dependencies.                                    |
-| Explicit 3-Operand     | `MUL Rd_low, Rd_high, Ra, Rb` (4 specifiers) or `MUL Rd, Ra, Rb` (narrowing). | Increases instruction size significantly. Narrowing multiplication loses data; widening requires two destination specifiers, bloating the encoding if not overlaid with sources. |
   
 ## 5.5 Impact Analysis  
   
