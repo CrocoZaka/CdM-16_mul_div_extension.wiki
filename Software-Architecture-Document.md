@@ -225,6 +225,7 @@ This design choice was selected to optimize for code density, Instruction Level 
 By utilizing the input registers as implicit destinations, the instruction encoding requires only 2 register specifiers instead of three.  
 *   Benefit: Reduces the bit-width of the instruction opcode.  
 *   Impact: Improves instruction cache (I-Cache) utilization and memory bandwidth efficiency.
+
 *   Trade-off: Requires to insert a `MOV` instruction if the original operand values must be preserved post-operation. Statistical analysis of typical workloads indicates that operands are "dead" (unused) after multiplication/division in the vast majority of cases, making this trade-off favorable.  
   
 ### 5.2.2 False Dependencies
