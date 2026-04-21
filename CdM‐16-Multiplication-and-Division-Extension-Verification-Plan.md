@@ -23,7 +23,6 @@
 ## 3. Verification Methodology
 1. **Static Circuit Analysis** – Verify combinatorial paths, setup/hold times in Logisim, and correct routing of carry/borrow/sign-extension logic.
 2. **Directed Testing** – Manually crafted test vectors targeting boundary conditions, zero/one values, and sign-bit interactions.
-3. **Timing & Hazard Validation** – Verify correct clock-cycle latency and absence of race conditions during multi-cycle write-back to `rl`/`rh`.
 
 ---
 
